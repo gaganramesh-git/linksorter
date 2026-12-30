@@ -115,4 +115,54 @@ class LinkStoreTest {
         assertEquals("Jobs", store.get(id)!!.category)
         assertFalse(store.get(id)!!.waiting)
     }
+
+    @Test fun `a backup brings everything back on another phone`() {
+        store.insertAll(chat(1, 2))
+        val id = store.insert("https://b.com/ರಂಗೋಲಿ?q=1", "b.com/ರಂಗೋಲಿ?q=1", "Unsure")!!
+        store.saveFetch(id, "ಚುಕ್ಕಿ \"ರಂಗೋಲಿ\" 🌸", null, "Rangoli", settled = true, meaning = FloatArray(384) { 1f })
+        store.setCategory(id, "My art")
+        store.setDone(store.all().first { it.url.endsWith("/1") }.id, true)
+        store.markSeen(id)
+        store.markShown(store.digest())
+
+        val other = LinkStore(context, name = null)
+        assertEquals(3, other.restore(store.backup()))
+        fun LinkStore.kept() = everything().map { it.copy(id = 0) }.sortedBy { it.url }
+        assertEquals(store.kept(), other.kept())
+        assertEquals(store.keys(), other.keys())
+        assertEquals(1, other.unread().size) // the model reads it again
+        other.saveFetch(other.everything().first { it.category == "My art" }.id, "x", null, "Jobs", settled = true)
+        assertTrue(other.everything().any { it.category == "My art" }) // still counts as the user's own choice
+    }
+
+    @Test fun `restoring keeps what is already here and adds nothing twice`() {
+        store.insertAll(chat(1, 2))
+        val backup = store.backup()
+        store.setCategory(store.all().first().id, "Jobs")
+        val before = store.everything()
+        assertEquals(0, store.restore(backup))
+        assertEquals(before, store.everything())
+    }
+
+    @Test fun `a damaged or foreign file changes nothing`() {
+        store.insertAll(chat(1, 2, 3))
+        val good = store.backup()
+        val other = LinkStore(context, name = null)
+        for (bad in listOf("", "hello", "[]", "{}", good.dropLast(20), good.replace("linksorter", "other"), good.replace("\"version\":1", "\"version\":2"), good.replaceFirst("\"url\"", "\"nope\""))) {
+            assertThrows(bad.take(30), org.json.JSONException::class.java) { other.restore(bad) }
+        }
+        assertTrue(other.everything().isEmpty())
+    }
+
+    @Test fun `only web links and sensible values get in from a backup`() {
+        val far = Long.MAX_VALUE
+        fun link(url: String) = """{"url":"$url","category":" ","tries":-9,"seen":7,"created_at":$far,"last_shown":$far}"""
+        val urls = listOf("https://ok.com/1", "javascript:alert(1)", "file:///data/data/x", "intent://x#Intent;end", "content://a.b/c", "")
+        assertEquals(1, store.restore("""{"app":"linksorter","version":1,"links":[${urls.joinToString(transform = ::link)}]}"""))
+        val link = store.everything().single()
+        assertEquals("https://ok.com/1", link.url)
+        assertEquals("Unsure", link.category)
+        assertTrue(link.waiting && !link.seen && link.createdAt <= System.currentTimeMillis())
+        assertTrue(store.tonight(System.currentTimeMillis() + 24 * 60 * 60 * 1000L) == null) // a date in the future would freeze Tonight
+    }
 }

@@ -8,8 +8,12 @@ import linksorter.core.Category
 import linksorter.core.ChatLink
 import linksorter.core.Post
 import linksorter.core.UNSURE
+import linksorter.core.dupeKey
 import linksorter.core.postText
 import linksorter.core.topic
+import org.json.JSONArray
+import org.json.JSONException
+import org.json.JSONObject
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.time.ZoneId
@@ -27,10 +31,16 @@ data class Link(
     /** It has been in a digest. */
     val shown: Boolean,
     val done: Boolean,
+    /** Its picture has been looked for. Part of the link so the screen redraws when it arrives. */
+    val pictured: Boolean = false,
 )
 
 private const val VERSION = 5
 private const val MAX_TRIES = 3
+
+// What a backup holds. Pictures and vec are left out: the app makes them again.
+private val BACKUP_TEXTS = listOf("url", "title", "description", "category")
+private val BACKUP_NUMBERS = listOf("fetched", "seen", "created_at", "done", "user_set", "imported", "tries", "last_shown")
 
 /** All saved links. Plain SQLite: one table, no ORM. A null [name] keeps it in memory, for tests. */
 class LinkStore internal constructor(context: Context, name: String? = "links.db") : SQLiteOpenHelper(context, name, null, VERSION) {
@@ -103,6 +113,55 @@ class LinkStore internal constructor(context: Context, name: String? = "links.db
                 val sentAt = link.sentAt?.atZone(ZoneId.systemDefault())?.toInstant()?.toEpochMilli()
                 insertRow(link.url, link.key, link.category.topic, sentAt ?: System.currentTimeMillis(), imported = true) != null
             }.also { db.setTransactionSuccessful() }
+        } finally {
+            db.endTransaction()
+        }
+        changed()
+        return added
+    }
+
+    /** Every link as JSON, for a file the user keeps. */
+    fun backup(): String {
+        val links = JSONArray()
+        readableDatabase.query("links", (BACKUP_TEXTS + BACKUP_NUMBERS).toTypedArray(), null, null, null, null, "id").use { c ->
+            while (c.moveToNext()) {
+                val link = JSONObject()
+                BACKUP_TEXTS.forEachIndexed { i, name -> link.put(name, c.getString(i)) } // a null is simply left out
+                BACKUP_NUMBERS.forEachIndexed { i, name -> link.put(name, c.getLong(BACKUP_TEXTS.size + i)) }
+                links.put(link)
+            }
+        }
+        return JSONObject().put("app", "linksorter").put("version", 1).put("links", links).toString()
+    }
+
+    /**
+     * Adds the links of a [backup], all or nothing, and returns how many were new. Links already here stay as they are.
+     * The file may have been edited by anyone, so every value is checked. Throws JSONException if it isn't a backup.
+     */
+    fun restore(json: String): Int {
+        val file = JSONObject(json)
+        if (file.optString("app") != "linksorter") throw JSONException("not a Link Sorter backup")
+        if (file.getInt("version") != 1) throw JSONException("made by a newer version")
+        val links = file.getJSONArray("links")
+        val now = System.currentTimeMillis()
+        val rows = (0 until links.length()).mapNotNull { i ->
+            val link = links.getJSONObject(i)
+            val url = link.getString("url")
+            ContentValues().apply {
+                put("dupe_key", dupeKey(url) ?: return@mapNotNull null) // null unless it is a normal web address
+                put("url", url)
+                for (name in listOf("title", "description")) if (!link.isNull(name)) put(name, link.getString(name).take(10_000))
+                put("category", link.optString("category").trim().take(100).ifEmpty { UNSURE })
+                for (name in listOf("fetched", "seen", "done", "user_set", "imported")) put(name, if (link.optLong(name) == 1L) 1 else 0)
+                put("tries", link.optInt("tries").coerceIn(0, MAX_TRIES))
+                put("created_at", link.optLong("created_at", now).coerceIn(0, now))
+                put("last_shown", link.optLong("last_shown").coerceIn(0, now))
+            }
+        }
+        val db = writableDatabase
+        db.beginTransaction()
+        val added = try {
+            rows.count { db.insertWithOnConflict("links", null, it, SQLiteDatabase.CONFLICT_IGNORE) != -1L }.also { db.setTransactionSuccessful() }
         } finally {
             db.endTransaction()
         }
@@ -237,6 +296,7 @@ class LinkStore internal constructor(context: Context, name: String? = "links.db
                                 c.getInt(c.getColumnIndexOrThrow("tries")) < MAX_TRIES,
                             shown = c.getLong(c.getColumnIndexOrThrow("last_shown")) > 0,
                             done = c.getInt(c.getColumnIndexOrThrow("done")) == 1,
+                            pictured = c.getInt(c.getColumnIndexOrThrow("pictured")) == 1,
                         ),
                     )
                 }

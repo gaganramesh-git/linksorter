@@ -12,6 +12,7 @@ each one is about, sorts it, and brings a few back every evening.
   own category, and similar links can follow.
 - **Tonight:** a few links to catch up on, and a reminder at 8 pm.
 - **Search** across everything, including links you've marked done.
+- **Backup and restore** to a file you keep, for moving to another phone.
 - **WhatsApp import** through WhatsApp's own "Export chat". Only the links are kept, never the messages.
 
 No server, account, ads or API key.
@@ -40,7 +41,7 @@ website (for X and YouTube, their public oEmbed service), so those sites see a v
 - Posts that need a login, common on Facebook, can't be read. They stay in the list without a title.
 - It reads words, not pictures. A post with only hashtags goes to "Unsure".
 - The app is about 153 MB, because the model is inside it. It needs Android 8 and a 64-bit phone.
-- There is no backup yet: uninstalling deletes your links.
+- Uninstalling deletes your links, so back them up first. The backup is a plain file that anyone who has it can read.
 - Known failing test: `MainScreenTest` times out at the link menu. The menu has been checked by hand on a phone.
 
 ## Build

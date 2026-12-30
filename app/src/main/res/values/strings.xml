@@ -34,6 +34,20 @@
     <string name="nothing_found">Nothing matches \u201c%s\u201d. Try fewer words, or a category like Farming.</string>
     <string name="where">Where does this belong?</string>
     <string name="more_options">More options</string>
+    <string name="back_up">Back up my links</string>
+    <string name="restore">Restore a backup</string>
+    <plurals name="backed_up">
+        <item quantity="one">%d link backed up</item>
+        <item quantity="other">%d links backed up</item>
+    </plurals>
+    <plurals name="restored">
+        <item quantity="one">%d link restored</item>
+        <item quantity="other">%d links restored</item>
+    </plurals>
+    <string name="restored_none">You already have every link in this backup</string>
+    <string name="backup_failed">The backup wasn\'t saved. Try another place.</string>
+    <string name="restore_failed">Nothing was restored. This isn\'t a Link Sorter backup, or it is damaged.</string>
+    <string name="no_files_app">This phone has no app for choosing files</string>
     <string name="no_browser">No app found to open this link</string>
     <string name="close">Close</string>
     <string name="cancel">Cancel</string>

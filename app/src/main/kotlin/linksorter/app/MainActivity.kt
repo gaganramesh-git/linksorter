@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
@@ -15,6 +16,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -43,6 +45,8 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -81,9 +85,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
+import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.io.InputStream
+import java.time.LocalDate
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import linksorter.core.UNSURE
 
 /** Home: a few links to catch up on, then search and everything else. */
@@ -91,6 +100,47 @@ class MainActivity : ComponentActivity() {
     private var links by mutableStateOf<List<Link>>(emptyList())
     private var tonight by mutableStateOf<List<Link>>(emptyList())
     private val store by lazy { LinkStore.get(this) }
+
+    // The phone's own file screens: the user picks the place, and the app sees only that one file.
+    private val saveBackup = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) inBackground(R.string.backup_failed) {
+            val count = store.everything().size
+            val backup = store.backup().toByteArray()
+            (contentResolver.openOutputStream(uri, "wt") ?: throw IOException("no file")).use { it.write(backup) }
+            resources.getQuantityString(R.plurals.backed_up, count, count)
+        }
+    }
+    private val openBackup = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) inBackground(R.string.restore_failed) {
+            val added = store.restore((contentResolver.openInputStream(uri) ?: throw IOException("no file")).use(::readBackup))
+            if (added > 0) {
+                if (store.tonight() == null) store.markShown(store.digest())
+                QueueWorker.enqueue(this) // fetches the pictures and re-reads what each link means
+            }
+            if (added == 0) getString(R.string.restored_none) else resources.getQuantityString(R.plurals.restored, added, added)
+        }
+    }
+
+    /** Runs [work] off the screen's thread and shows the message it returns, or [failed]. */
+    private fun inBackground(failed: Int, work: () -> String) {
+        lifecycleScope.launch {
+            val message = withContext(Dispatchers.IO) {
+                try {
+                    work()
+                } catch (e: Exception) { // file apps and cloud drives throw all sorts here
+                    Log.w("Backup", e)
+                    getString(failed)
+                }
+            }
+            Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun pickFile(pick: () -> Unit) = try {
+        pick()
+    } catch (e: ActivityNotFoundException) {
+        Toast.makeText(this, R.string.no_files_app, Toast.LENGTH_LONG).show()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -121,6 +171,8 @@ class MainActivity : ComponentActivity() {
                     }
                 },
                 more = { store.markShown(store.digest()) },
+                backUp = { pickFile { saveBackup.launch("LinkSorter-backup-${LocalDate.now()}.json") } },
+                restore = { pickFile { openBackup.launch(arrayOf("*/*")) } }, // some apps lose the file's type
             )
             val queue by remember { WorkManager.getInstance(this).getWorkInfosForUniqueWorkFlow(QueueWorker.NAME) }.collectAsState(emptyList())
             val fetching = if (queue.any { it.state == WorkInfo.State.RUNNING }) links.count { it.waiting } else 0
@@ -162,7 +214,23 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private class LinkActions(val open: (Link) -> Unit, val move: (Link, String) -> Unit, val done: (Link) -> Unit, val more: () -> Unit)
+private class LinkActions(
+    val open: (Link) -> Unit, val move: (Link, String) -> Unit, val done: (Link) -> Unit, val more: () -> Unit,
+    val backUp: () -> Unit, val restore: () -> Unit,
+)
+
+private const val MAX_BACKUP_BYTES = 50_000_000 // tens of thousands of links; stops a wrong or hostile file filling memory
+
+internal fun readBackup(input: InputStream): String {
+    val out = ByteArrayOutputStream()
+    val buf = ByteArray(64 * 1024)
+    while (true) {
+        val n = input.read(buf)
+        if (n < 0) return out.toString("UTF-8")
+        out.write(buf, 0, n)
+        if (out.size() > MAX_BACKUP_BYTES) throw IOException("too big for a backup")
+    }
+}
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -194,11 +262,20 @@ private fun Home(links: List<Link>, tonight: List<Link>, fetching: Int, actions:
                 Text(stringResource(if (saved.isEmpty()) R.string.app_name else R.string.tonight), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 if (saved.isNotEmpty()) Text(if (tonight.isEmpty()) stringResource(R.string.all_done) else stringResource(R.string.left, tonight.size), color = Soft)
                 IconButton(onClick = { directions = true }) { Icon(Icons.Default.Add, stringResource(R.string.import_whatsapp)) }
+                Box {
+                    var menu by remember { mutableStateOf(false) }
+                    IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.more_options)) }
+                    DropdownMenu(menu, { menu = false }, containerColor = Raised) {
+                        if (links.isNotEmpty()) DropdownMenuItem({ Text(stringResource(R.string.back_up)) }, { menu = false; actions.backUp() })
+                        DropdownMenuItem({ Text(stringResource(R.string.restore)) }, { menu = false; actions.restore() })
+                    }
+                }
             }
             when {
                 saved.isEmpty() -> Column(Modifier.padding(20.dp)) {
                     Text(stringResource(R.string.empty), color = Soft)
                     Pill(stringResource(R.string.import_whatsapp), Paper, Ink, Modifier.padding(top = 16.dp)) { directions = true }
+                    Pill(stringResource(R.string.restore), Raised, Paper, Modifier.padding(top = 8.dp), actions.restore)
                 }
                 tonight.isEmpty() -> Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Raised).padding(22.dp)) {
                     Text(stringResource(R.string.finished), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
