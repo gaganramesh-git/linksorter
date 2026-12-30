@@ -49,8 +49,9 @@ private fun LinkStore.fetchAndSave(link: Link, topics: Topics?, pictures: Pictur
     val url = cleanUrl(page.url) ?: link.url
     val (category, meaning) = if (preview == null || topics == null) Topics.fallback(url, preview?.title, preview?.description) to null
     else topics.sort(url, preview.title, preview.description)
+    if (preview != null) pictures.fetch(link.id, preview.image) // first, so the picture is there when the screen shows the title
     saveFetch(link.id, preview?.title, preview?.description, category, settled, meaning)
-    if (preview != null) { pictures.fetch(link.id, preview.image); setPictured(link.id) }
+    if (preview != null) setPictured(link.id)
     return settled
 }
 

@@ -16,6 +16,18 @@ each one is about, sorts it, and brings a few back every evening.
 
 No server, account, ads or API key.
 
+## Download
+
+**[Download LinkSorter.apk](https://github.com/gaganramesh-git/linksorter/releases/latest/download/LinkSorter.apk)** (153 MB, Android 8 or newer)
+
+Open the file on your phone and allow the install when Android asks. Play Protect may warn that it doesn't know
+the app, because it isn't from the Play Store. Only download it from this page. Every version is signed with the
+same key, whose SHA-256 fingerprint is:
+
+```
+f925a012149ea5386109068182b906b46e630fba3dca064f9579cf779703fd3f
+```
+
 ## Privacy
 
 Your links and their categories stay on the phone. To read a title and picture, the app opens each link's own
@@ -27,7 +39,7 @@ website (for X and YouTube, their public oEmbed service), so those sites see a v
   one person's hand labels on posts from one phone, so expect different numbers on yours.
 - Posts that need a login, common on Facebook, can't be read. They stay in the list without a title.
 - It reads words, not pictures. A post with only hashtags goes to "Unsure".
-- The app is about 156 MB, because the model is inside it. It needs Android 8 and a 64-bit phone.
+- The app is about 153 MB, because the model is inside it. It needs Android 8 and a 64-bit phone.
 - There is no backup yet: uninstalling deletes your links.
 - Known failing test: `MainScreenTest` times out at the link menu. The menu has been checked by hand on a phone.
 
