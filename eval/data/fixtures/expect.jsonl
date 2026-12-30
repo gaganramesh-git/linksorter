@@ -1,0 +1,12 @@
+{"file":"instagram_post.html","kind":"html","title":"Just An Egg 🥚 on Instagram: \"Let’s set a world record","description":"60M likes, 4M comments - world_record_egg on January 4, 2019: \"Let’s set","blocked":false}
+{"file":"github_repo.html","kind":"html","title":"GitHub - ollama/ollama: Get up and running with","description":"Get up and running with","blocked":false}
+{"file":"wikipedia.html","kind":"html","title":"Kotlin - Wikipedia","description":null,"blocked":false}
+{"file":"no_og.html","kind":"html","title":"My Plain Page","description":"Just a plain description.","blocked":false}
+{"file":"broken.html","kind":"html","title":"Broken but Fine","description":"Unquoted attrs work","blocked":false}
+{"file":"empty.html","kind":"html","title":null,"description":null,"blocked":true}
+{"file":"login_wall.html","kind":"html","title":"Login • Instagram","description":null,"blocked":true}
+{"file":"entities.html","kind":"html","title":"Tom & Jerry – Fun \"Times\"","description":"lots of whitespace","blocked":false}
+{"file":"twitter_only.html","kind":"html","title":"Only Twitter Title","description":"Only twitter description","blocked":false}
+{"file":"cloudflare.html","kind":"html","title":"Just a moment...","description":null,"blocked":true}
+{"file":"x_oembed.json","kind":"oembed","title":"jack","description":"just setting up my twttr","blocked":false}
+{"file":"oembed_bad.json","kind":"oembed","title":null,"description":null,"blocked":true}

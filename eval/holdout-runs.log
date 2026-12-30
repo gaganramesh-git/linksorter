@@ -1,0 +1,4 @@
+2026-12-02T21:59:59.805996Z run=1 acc=0.873 prec=0.897 minRecall=0.643 gap=0.077 pass=false
+2026-12-02T22:01:21.952472Z run=2 acc=0.909 prec=0.938 minRecall=0.714 gap=0.053 pass=true
+2026-12-02T22:06:18.499702Z run=3 acc=0.909 prec=0.938 minRecall=0.714 gap=0.053 pass=true
+2026-12-30T14:53:34.474388Z run=4 acc=0.909 prec=0.938 minRecall=0.714 gap=0.053 pass=true

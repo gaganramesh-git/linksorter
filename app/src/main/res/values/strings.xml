@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Link Sorter</string>
+    <string name="share_label">Save to Link Sorter</string>
+    <string name="saved">Saved</string>
+    <string name="already_saved">Already saved</string>
+    <string name="no_link">No link found in what you shared</string>
+    <string name="digest_channel">Daily digest</string>
+    <plurals name="digest_title">
+        <item quantity="one">%d saved link waiting</item>
+        <item quantity="other">%d saved links waiting</item>
+    </plurals>
+    <string name="link_options">Link options</string>
+    <string name="mark_done">Mark done</string>
+    <string name="marked_done">Marked done</string>
+    <string name="undo">Undo</string>
+    <string name="move_to">Move to %s</string>
+    <string name="new_category">New category…</string>
+    <string name="category_name">Name</string>
+    <string name="create">Create</string>
+    <string name="all">All</string>
+    <string name="tonight">Tonight</string>
+    <string name="left">%d left</string>
+    <string name="all_done">All done</string>
+    <string name="finished">That\'s all for tonight.</string>
+    <string name="finished_more">%d links are still here whenever you want them.</string>
+    <string name="show_more">Show me 3 more</string>
+    <string name="open">Open</string>
+    <string name="done">Done</string>
+    <string name="done_label">Done</string>
+    <string name="put_back">Put back</string>
+    <string name="search">Search your links</string>
+    <string name="clear">Clear search</string>
+    <string name="nothing_found">Nothing matches \u201c%s\u201d. Try fewer words, or a category like Farming.</string>
+    <string name="where">Where does this belong?</string>
+    <string name="more_options">More options</string>
+    <string name="no_browser">No app found to open this link</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="import_label">Import to Link Sorter</string>
+    <string name="import_whatsapp">Bring in old links from WhatsApp</string>
+    <string name="import_steps">1. Open the chat where you save links. If you message yourself, it has (You) next to your name.\n\n2. Tap ⋮ at the top right, then More, then Export chat.\n\n3. Choose Without media.\n\n4. Pick Link Sorter from the list.\n\nOnly the links are kept. Your messages are never saved or sent anywhere.</string>
+    <string name="open_whatsapp">Open WhatsApp</string>
+    <plurals name="import_found">
+        <item quantity="one">Found %d link</item>
+        <item quantity="other">Found %d links</item>
+    </plurals>
+    <string name="import_new">Already saved: %1$d\nNew: %2$d</string>
+    <string name="import_all_saved">You already have all of them.</string>
+    <string name="import_recent">Last 6 months (%d)</string>
+    <string name="import_everything">Everything (%d)</string>
+    <string name="import_privacy">Only the links are kept. Your messages are never saved or sent anywhere. To read titles, your phone opens each link\'s website.</string>
+    <plurals name="import_button">
+        <item quantity="one">Import %d link</item>
+        <item quantity="other">Import %d links</item>
+    </plurals>
+    <plurals name="import_done">
+        <item quantity="one">%d link imported</item>
+        <item quantity="other">%d links imported</item>
+    </plurals>
+    <string name="import_titles">Link Sorter is now reading each one and sorting it by what it is about. You can close the app, it carries on.</string>
+    <string name="import_show">See my links</string>
+    <string name="import_none">No links in this chat</string>
+    <string name="import_none_help">Check that you exported the chat where you save links.</string>
+    <string name="import_unreadable">Couldn\'t read this chat</string>
+    <string name="import_unreadable_help">Export it again from WhatsApp and choose Without media.</string>
+    <plurals name="fetching">
+        <item quantity="one">Getting details for %d link…</item>
+        <item quantity="other">Getting details for %d links…</item>
+    </plurals>
+    <string name="empty">Nothing saved yet. Share a link to Link Sorter from any app.</string>
+</resources>

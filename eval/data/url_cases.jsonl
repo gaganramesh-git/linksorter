@@ -1,0 +1,40 @@
+{"in":"https://x.com/priyacodes/status/1861122334455667788?s=20","url":"https://x.com/priyacodes/status/1861122334455667788","key":"x.com/priyacodes/status/1861122334455667788"}
+{"in":"https://twitter.com/priyacodes/status/1861122334455667788?s=46&t=AbCdEf","url":"https://twitter.com/priyacodes/status/1861122334455667788","key":"x.com/priyacodes/status/1861122334455667788"}
+{"in":"https://mobile.twitter.com/priyacodes/status/1861122334455667788","url":"https://mobile.twitter.com/priyacodes/status/1861122334455667788","key":"x.com/priyacodes/status/1861122334455667788"}
+{"in":"Great thread 🔥 https://x.com/u/status/1?s=20","url":"https://x.com/u/status/1","key":"x.com/u/status/1"}
+{"in":"https://www.instagram.com/reel/DBq9LmNoP12/?igsh=ZmZ1aGs3","url":"https://www.instagram.com/reel/DBq9LmNoP12/","key":"instagram.com/reel/DBq9LmNoP12"}
+{"in":"https://instagram.com/reel/DBq9LmNoP12?utm_source=ig_web_copy_link","url":"https://instagram.com/reel/DBq9LmNoP12","key":"instagram.com/reel/DBq9LmNoP12"}
+{"in":"https://www.instagram.com/thebeardedcoder/?hl=en","url":"https://www.instagram.com/thebeardedcoder/","key":"instagram.com/thebeardedcoder"}
+{"in":"https://www.linkedin.com/in/neha-sharma-1a2b3c4d?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app","url":"https://www.linkedin.com/in/neha-sharma-1a2b3c4d","key":"linkedin.com/in/neha-sharma-1a2b3c4d"}
+{"in":"https://www.linkedin.com/jobs/view/4012345678/?trk=public_jobs_topcard&refId=abc%3D%3D&trackingId=xyz","url":"https://www.linkedin.com/jobs/view/4012345678/","key":"linkedin.com/jobs/view/4012345678"}
+{"in":"https://youtu.be/8hly31xKli0?si=Qw3rT5yU7i9O","url":"https://youtu.be/8hly31xKli0","key":"youtube.com/watch?v=8hly31xKli0"}
+{"in":"https://www.youtube.com/watch?v=8hly31xKli0&feature=share","url":"https://www.youtube.com/watch?v=8hly31xKli0","key":"youtube.com/watch?v=8hly31xKli0"}
+{"in":"https://m.youtube.com/watch?v=8hly31xKli0&si=xyz","url":"https://m.youtube.com/watch?v=8hly31xKli0","key":"youtube.com/watch?v=8hly31xKli0"}
+{"in":"https://www.youtube.com/watch?v=abc123XYZ90&t=42s","url":"https://www.youtube.com/watch?v=abc123XYZ90&t=42s","key":"youtube.com/watch?t=42s&v=abc123XYZ90"}
+{"in":"https://www.amazon.in/dp/B0CHX1W1XY?ref_=cm_sw_r_apan_dp_ABC123&th=1","url":"https://www.amazon.in/dp/B0CHX1W1XY?th=1","key":"amazon.in/dp/B0CHX1W1XY?th=1"}
+{"in":"https://www.amazon.in/Atomic-Habits-James-Clear/dp/1847941834/ref=sr_1_1?crid=2X&keywords=atomic+habits","url":"https://www.amazon.in/Atomic-Habits-James-Clear/dp/1847941834?keywords=atomic+habits","key":"amazon.in/Atomic-Habits-James-Clear/dp/1847941834?keywords=atomic+habits"}
+{"in":"https://open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp?si=1a2b3c","url":"https://open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp","key":"open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp"}
+{"in":"https://example.com/article?id=5&utm_source=x&fbclid=IwAR123&gclid=abc","url":"https://example.com/article?id=5","key":"example.com/article?id=5"}
+{"in":"https://www.google.com/search?q=kotlin+coroutines&utm_medium=x","url":"https://www.google.com/search?q=kotlin+coroutines","key":"google.com/search?q=kotlin+coroutines"}
+{"in":"http://Example.COM/Path/","url":"http://example.com/Path/","key":"example.com/Path"}
+{"in":"https://example.com/a/#section-2","url":"https://example.com/a/#section-2","key":"example.com/a"}
+{"in":"https://careers.swiggy.com/#/careers?src=careers&p=1&jobId=5501","url":"https://careers.swiggy.com/#/careers?src=careers&p=1&jobId=5501","key":"careers.swiggy.com/#/careers?src=careers&p=1&jobId=5501"}
+{"in":"(https://example.com/x).","url":"https://example.com/x","key":"example.com/x"}
+{"in":"see https://example.com/x, it's good","url":"https://example.com/x","key":"example.com/x"}
+{"in":"\"https://example.com/quoted\"","url":"https://example.com/quoted","key":"example.com/quoted"}
+{"in":"link: <https://example.com/angle>","url":"https://example.com/angle","key":"example.com/angle"}
+{"in":"https://en.wikipedia.org/wiki/Python_(programming_language)","url":"https://en.wikipedia.org/wiki/Python_(programming_language)","key":"en.wikipedia.org/wiki/Python_(programming_language)"}
+{"in":"wow!! https://example.com/x!!","url":"https://example.com/x","key":"example.com/x"}
+{"in":"first https://a.example.com/one then https://b.example.com/two","url":"https://a.example.com/one","key":"a.example.com/one"}
+{"in":"www.example.com/no-scheme","url":"https://www.example.com/no-scheme","key":"example.com/no-scheme"}
+{"in":"  https://example.com/padded  \n","url":"https://example.com/padded","key":"example.com/padded"}
+{"in":"https://example.com/?utm_source=a","url":"https://example.com/","key":"example.com"}
+{"in":"https://medium.com/@devnotes/guide-3f2a1b?source=friends_link&sk=abc","url":"https://medium.com/@devnotes/guide-3f2a1b?sk=abc","key":"medium.com/@devnotes/guide-3f2a1b?sk=abc"}
+{"in":"https://www.flipkart.com/boat-rockerz-450/p/itm123?pid=ACCF123&lid=LST1&marketplace=FLIPKART&cmpid=content_x","url":"https://www.flipkart.com/boat-rockerz-450/p/itm123?pid=ACCF123","key":"flipkart.com/boat-rockerz-450/p/itm123?pid=ACCF123"}
+{"in":"https://news.ycombinator.com/item?id=42233445","url":"https://news.ycombinator.com/item?id=42233445","key":"news.ycombinator.com/item?id=42233445"}
+{"in":"https://example.com/caf%C3%A9?x=1","url":"https://example.com/caf%C3%A9?x=1","key":"example.com/caf%C3%A9?x=1"}
+{"in":"javascript:alert(1)","url":null,"key":null}
+{"in":"file:///etc/passwd","url":null,"key":null}
+{"in":"","url":null,"key":null}
+{"in":"just some text with no link","url":null,"key":null}
+{"in":"ftp://example.com/file","url":null,"key":null}
